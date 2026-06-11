@@ -1,0 +1,18 @@
+---
+description: Guidelines for writing Next.js apps with Prisma Postgres
+alwaysApply: false
+---
+
+# Prisma v7 + Next.js Rules
+
+- Use `provider = "prisma-client"` in `prisma/schema.prisma`.
+- Set the generator output to `../app/generated/prisma`.
+- Do not add `url` to the datasource block in `schema.prisma`.
+- Put `DATABASE_URL` handling in `prisma.config.ts` and load env vars with `import "dotenv/config"`.
+- Use `@prisma/adapter-pg` and pass an `adapter` into `new PrismaClient(...)`.
+- Import Prisma Client from `@/app/generated/prisma/client`.
+- Keep a singleton client in `lib/prisma.ts` and guard it with `globalThis` in development.
+- Wrap database operations in `try/catch`.
+- Add `db:test` and `db:studio` scripts to `package.json`.
+- Keep test helpers in `scripts/test-database.ts`.
+- Use standard TCP PostgreSQL URLs in `.env`.
